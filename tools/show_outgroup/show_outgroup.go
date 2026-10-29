@@ -20,6 +20,8 @@ func main() {
 		start, end int
 		recCA      bool
 		xre        bool
+		showWhich  bool
+		ref        int
 	)
 
 	flag.StringVar(&fasta, "fasta", "", "Alignment to use")
@@ -29,6 +31,8 @@ func main() {
 	flag.BoolVar(&recCA, "rec", false, "Reconstruct a \"recCA\"")
 	flag.BoolVar(&xre, "xre", false, "Exclude BsaI/BsmBI when "+
 		"making \"recCA\"")
+	flag.BoolVar(&showWhich, "show", false, "Show who contributed each locus")
+	flag.IntVar(&ref, "ref", 0, "Reference genome (whose recCA)")
 	flag.Parse()
 
 	if fasta == "" {
@@ -41,10 +45,22 @@ func main() {
 		num = g.NumGenomes() - 2
 	}
 
+	var cb func(int, outgroup.Proximity)
+	if showWhich {
+		fd, fp := utils.WriteFile("recca.txt")
+		defer utils.Close(fp, fd)
+		cb = func(pos int, prox outgroup.Proximity) {
+			fmt.Fprintf(fp, "%d %d\n", pos, prox.Which)
+		}
+	}
+
 	if recCA {
-		recCA := outgroup.FindRecCA(g, 0, 1, window, num, xre)
+		recCA := outgroup.FindRecCA(g, ref, 1, window, num, xre, cb)
 		recCA.SaveMulti("recCA.fasta")
 		fmt.Println("Wrote recCA.fasta")
+		if showWhich {
+			fmt.Println("Wrote recca.txt")
+		}
 	}
 
 	for _, subseq := range flag.Args() {

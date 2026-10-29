@@ -145,7 +145,7 @@ sites:
 }
 
 func FindRecCA(g *genomes.Genomes, which int, siteSize int,
-	window int, num int, xre bool) *genomes.Genomes {
+	window int, num int, xre bool, cb func(int, Proximity)) *genomes.Genomes {
 	ret := genomes.NewGenomes(g.Orfs, 1)
 	ret.Nts[0] = make([]byte, g.Length())
 	for i := 0; i < g.Length(); i++ {
@@ -156,6 +156,9 @@ func FindRecCA(g *genomes.Genomes, which int, siteSize int,
 		prox := FindNumClosest(g, which, i, z, window, num, KEEP_BEST)
 		best := prox[0]
 		ret.Nts[0][i] = g.Nts[best.Which][i]
+		if cb != nil {
+			cb(i, best)
+		}
 	}
 	ret.Names[0] = "RecCA"
 	return ret

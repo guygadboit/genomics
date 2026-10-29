@@ -1,0 +1,29 @@
+set term pngcairo size 2400, 600
+set output "wh1-b52.png"
+
+set title "Wuhan-Hu-1 vs BANAL-20-52"
+set xlabel "nucleotide offset"
+set ylabel "count"
+set yrange [0:1000]
+
+set multiplot layout 2,1
+
+plot "wh1-b52-muts.txt" using 1 title "silent" with lines, \
+	"wh1-b52-muts.txt" using 2 title "non-silent" with lines, \
+	"wh1-b52-muts.txt" using 3 title "insertions" with lines, \
+	"wh1-b52-muts.txt" using 4 title "deletions" with lines
+
+set yrange [0:3]
+set xrange [0:29912]
+unset title
+unset xlabel
+unset ylabel
+
+set ytics (\
+"WH1" 0, \
+"B52" 1, \
+"RaTG13" 2, \
+"RB21065" 3, \
+)
+
+plot "wh1-recca.txt" title "" with lines lc "red"

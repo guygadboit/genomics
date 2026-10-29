@@ -36,6 +36,7 @@ func main() {
 		showTransitions bool
 		restrict        string
 		ymax            int
+		saveTemp        bool
 	)
 
 	flag.StringVar(&orfName, "orfs", "", "ORFs")
@@ -54,6 +55,7 @@ func main() {
 	flag.BoolVar(&showTransitions, "trans", false, "Show transition counts")
 	flag.StringVar(&restrict, "restrict", "", "Restrict to range")
 	flag.IntVar(&ymax, "ymax", 0, "ymax for graphing (0 means auto)")
+	flag.BoolVar(&saveTemp, "save-gpi", false, "Don't delete gpi file")
 	flag.Parse()
 
 	var g *genomes.Genomes
@@ -120,7 +122,7 @@ func main() {
 			fname := "cumulative-muts.txt"
 			c.GraphData(fname)
 			fmt.Printf("Wrote %s\n", fname)
-			c.RunGnuplot(fname, "", showTransitions, ymax, false)
+			c.RunGnuplot(fname, "", showTransitions, ymax, false, saveTemp)
 		}
 		if showTransitions {
 			c.ShowTransitions()

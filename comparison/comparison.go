@@ -311,13 +311,19 @@ func (c *Comparison) GraphData(fname string) {
 
 /*
 fname is the file you just created with GraphData above. If savePng create a
-png file, otherwise run it interactively with --persist
+png file, otherwise run it interactively with --persist. If saveTemps, don't
+delete the gpi file.
 */
 func (c *Comparison) RunGnuplot(fname string,
-	extraContent string, transitions bool, ymax int, savePng bool) {
+	extraContent string, transitions bool,
+	ymax int, savePng, saveTemp bool) {
 	baseName := utils.BaseName(fname)
 	gpName := baseName + ".gpi"
-	defer os.Remove(gpName)
+	defer func() {
+		if !saveTemp {
+			os.Remove(gpName)
+		}
+	}()
 
 	g := c.Genomes
 

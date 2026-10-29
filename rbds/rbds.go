@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"genomics/genomes"
+	"genomics/mutations"
 	"genomics/utils"
 	"slices"
 )
@@ -21,7 +22,8 @@ type Comparison struct {
 
 type NtComparison struct {
 	Comparison
-	N, S int
+	PossibleS int
+	N, S      int
 }
 
 func (c *NtComparison) SNRatio() float64 {
@@ -64,8 +66,8 @@ func PrintNtComparisons(c []NtComparison,
 		return 0
 	})
 	for _, c := range c {
-		fmt.Printf("%s %s %.4f S=%d N=%d %.4f\n", caption,
-			g.Names[c.index], c.similarity, c.S, c.N, c.SNRatio())
+		fmt.Printf("%s %s %.4f S=%d/%d N=%d %.4f\n", caption,
+			g.Names[c.index], c.similarity, c.S, c.PossibleS, c.N, c.SNRatio())
 	}
 	return c[0]
 }
@@ -79,7 +81,8 @@ func Compare(g *genomes.Genomes, ref int, orfStart utils.OneBasedPos,
 	comparisons := make([]Comparison, 0)
 	s := int((orfStart + start*3) - 1)
 	e := int(orfStart + end*3)
-	fmt.Println(s, e)
+	numPossible := len(mutations.PossibleSilentMutsRegion(g, ref, s, e))
+	fmt.Printf("%d->%d (length %d)\n", s, e, e-s)
 	g.Truncate(s, e)
 	g.ResetOrfs()
 
@@ -127,7 +130,7 @@ func Compare(g *genomes.Genomes, ref int, orfStart utils.OneBasedPos,
 		}
 		similarity := float64(same) / float64(g.Length())
 		ntComparisons = append(ntComparisons,
-			NtComparison{Comparison{i, similarity}, N, S})
+			NtComparison{Comparison{i, similarity}, numPossible, N, S})
 	}
 	highest := PrintNtComparisons(ntComparisons, g, "Nucleotide")
 	fmt.Printf("%.4f\t%d\t%d\t%s vs %s G\n",
@@ -168,13 +171,18 @@ func MakeChimera(g *genomes.Genomes) *genomes.Genomes {
 }
 
 func main() {
-	var ref int
+	var (
+		ref         int
+		fname, orfs string
+	)
 
 	flag.IntVar(&ref, "ref", -1, "Use different genome for the reference")
+	flag.StringVar(&fname, "fname", "../fasta/SARS2-relatives-short-names.fasta",
+		"filename to use")
+	flag.StringVar(&orfs, "orfs", "../fasta/WH1.orfs", "orfs")
 	flag.Parse()
 
-	g := genomes.LoadGenomes("../fasta/SARS2-relatives-short-names.fasta",
-		"../fasta/WH1.orfs", false)
+	g := genomes.LoadGenomes(fname, orfs, false)
 
 	// MakeChimera(g)
 

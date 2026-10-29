@@ -175,6 +175,11 @@ func (b BufioWriter) Close() error {
 	return nil
 }
 
+func Close(fp io.WriteCloser, fd *os.File) {
+	fp.Close()
+	fd.Close()
+}
+
 // FIXME: Really you should just return one object which you close, which
 // closes both.
 func WriteFile(fname string) (*os.File, io.WriteCloser) {

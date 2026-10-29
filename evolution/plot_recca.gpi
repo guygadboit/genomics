@@ -1,0 +1,13 @@
+set term pngcairo size 3000, 100
+set format y ""
+set yrange [0:3]
+set xrange [0:29912]
+
+set output "recca.png"
+plot "wh1-recca.txt" with boxes
+
+set output "rat-recca.png"
+plot "rat-recca.txt" with boxes
+
+set output "b52-recca.png"
+plot "b52-recca.txt" with boxes
