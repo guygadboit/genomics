@@ -8,7 +8,7 @@ import (
 type Search interface {
 	Start()
 	Get() (int, error)
-	IsForwards() bool	// Was the last match forwards or backwards?
+	IsForwards() bool // Was the last match forwards or backwards?
 	Next()
 	End() bool
 	GenomeLength() int
@@ -39,7 +39,6 @@ func (s *LinearSearch) Init(haystack *Genomes, which int, needle []byte,
 	s.haystack = haystack
 	s.which = which
 	s.needle = needle
-
 
 	s.allowedMismatches = int(tolerance * float64(len(needle)))
 	s.Start()

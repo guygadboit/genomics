@@ -225,9 +225,12 @@ func AAToVector(aa byte) []float64 {
 }
 
 func NtToVector(nt byte) []float64 {
-	nts := "ACGT"
-	ret := make([]float64, 4)
+	nts := "-ACGT"
+	ret := make([]float64, 5)
 	pos := strings.Index(nts, string(nt))
+	if pos == -1 {
+		log.Fatalf("Invalid nucleotide <%c>", nt)
+	}
 	ret[pos] = 1.0
 	return ret
 }
@@ -281,7 +284,7 @@ outer:
 			continue
 		}
 		for k, _ := range here {
-			if !utils.IsRegularNt(k) {
+			if k == 'N' {
 				continue outer
 			}
 		}
@@ -610,6 +613,7 @@ func main() {
 	for _, s := range sources {
 		g := genomes.LoadGenomes(s.fasta, s.orfs, false)
 		g.RemoveGaps(false) // that's in the first one
+		g.ConvertAmbiguousNts()
 
 		if fill {
 			g.FillGaps() // that's in the others

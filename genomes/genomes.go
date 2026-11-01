@@ -97,6 +97,30 @@ loop:
 	return ret
 }
 
+func (g *Genomes) ConvertAmbiguousNts() {
+	type picker struct {
+		alternatives []byte
+		i            int
+	}
+
+	ambiguousNts := map[byte]picker{
+		'R': picker{[]byte("GA"), 0}, // purine
+		'Y': picker{[]byte("CT"), 0}, // pyrimidine
+		'W': picker{[]byte("AT"), 0}, // weak
+		'S': picker{[]byte("GC"), 0}, // strong
+		'K': picker{[]byte("GT"), 0}, // keto
+	}
+
+	for i := 0; i < g.NumGenomes(); i++ {
+		for j := 0; j < g.Length(); j++ {
+			if an, there := ambiguousNts[g.Nts[i][j]]; there {
+				g.Nts[i][j] = an.alternatives[an.i]
+				an.i = (an.i + 1) % 2
+			}
+		}
+	}
+}
+
 /*
 Load genomes, which might be a fasta file containing a single genome, or
 one containing a few of them in an alignment. Be a bit careful when working
