@@ -513,7 +513,7 @@ func (p *PCA) WritePlotData(analysis Analysis) {
 				row[0], row[1], p.rowLabels[start+i])
 		}
 
-		fp.Flush()
+		fp.Close()
 		fmt.Printf("Wrote %s\n", fname)
 	}
 
@@ -529,7 +529,7 @@ func (p *PCA) WritePlotData(analysis Analysis) {
 
 	fmt.Fprintf(fp, "set title \"%s\"\n\n", analysis.ToString())
 	fmt.Fprintf(fp, "plot %s\n", strings.Join(fnames, ", "))
-	fp.Flush()
+	fp.Close()
 	fmt.Printf("Wrote plot.gpi\n")
 }
 
