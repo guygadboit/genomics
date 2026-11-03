@@ -45,28 +45,29 @@ func PrintComparisons(c []Comparison, g *genomes.Genomes, caption string) {
 	}
 }
 
+type SortField int
+
+const (
+	SIMILARITY SortField = iota
+	SN_RATIO
+)
+
 func PrintNtComparisons(c []NtComparison,
-	g *genomes.Genomes, caption string) NtComparison {
-	slices.SortFunc(c, func(a, b NtComparison) int {
-		ar, br := a.similarity, b.similarity
-		if ar < br {
-			return 1
-		}
-		if ar > br {
-			return -1
-		}
-		/*
-			if a.similarity < b.similarity {
-				return 1
-			}
-			if a.similarity > b.similarity {
-				return -1
-			}
-		*/
-		return 0
-	})
+	g *genomes.Genomes, sortBy SortField, caption string) NtComparison {
+
+	switch sortBy {
+	case SIMILARITY:
+		utils.SortByKey(c, false, func(c NtComparison) float64 {
+			return c.similarity
+		})
+	case SN_RATIO:
+		utils.SortByKey(c, false, func(c NtComparison) float64 {
+			return c.SNRatio()
+		})
+	}
+
 	for _, c := range c {
-		fmt.Printf("%s %s %.4f S=%d/%d N=%d %.4f\n", caption,
+		fmt.Printf("%s %s %.4f S=%d/%d N=%d S/N=%.4f\n", caption,
 			g.Names[c.index], c.similarity, c.S, c.PossibleS, c.N, c.SNRatio())
 	}
 	return c[0]
@@ -77,7 +78,7 @@ orfStart is the start of the spike; start and are the offsets into the spike
 of the bit you're interested in (which will be the RBD or the RBM)
 */
 func Compare(g *genomes.Genomes, ref int, orfStart utils.OneBasedPos,
-	start, end utils.OneBasedPos, protein bool) {
+	start, end utils.OneBasedPos, protein bool, sortBy SortField) {
 	comparisons := make([]Comparison, 0)
 	s := int((orfStart + start*3) - 1)
 	e := int(orfStart + end*3)
@@ -132,7 +133,7 @@ func Compare(g *genomes.Genomes, ref int, orfStart utils.OneBasedPos,
 		ntComparisons = append(ntComparisons,
 			NtComparison{Comparison{i, similarity}, numPossible, N, S})
 	}
-	highest := PrintNtComparisons(ntComparisons, g, "Nucleotide")
+	highest := PrintNtComparisons(ntComparisons, g, sortBy, "Nucleotide")
 	fmt.Printf("%.4f\t%d\t%d\t%s vs %s G\n",
 		highest.SNRatio(), highest.S, highest.N,
 		g.Names[ref], g.Names[highest.index])
@@ -174,13 +175,20 @@ func main() {
 	var (
 		ref         int
 		fname, orfs string
+		sortBy      string
 	)
 
 	flag.IntVar(&ref, "ref", -1, "Use different genome for the reference")
 	flag.StringVar(&fname, "fname", "../fasta/SARS2-relatives-short-names.fasta",
 		"filename to use")
 	flag.StringVar(&orfs, "orfs", "../fasta/WH1.orfs", "orfs")
+	flag.StringVar(&sortBy, "sort", "similarity", "sort by")
 	flag.Parse()
+
+	sf := SIMILARITY
+	if sortBy == "SN" {
+		sf = SN_RATIO
+	}
 
 	g := genomes.LoadGenomes(fname, orfs, false)
 
@@ -188,17 +196,16 @@ func main() {
 
 	// As AA offsets into S
 	rbd := []utils.OneBasedPos{319, 541} // according to YP_009724390.1
-	// rbd := []utils.OneBasedPos{333, 679}
 	rbm := []utils.OneBasedPos{438, 506}
 
 	compare := func(ref int) {
 		fmt.Println("RBD")
-		Compare(g.Clone(), ref, SPIKE_START, rbd[0], rbd[1], false)
-		Compare(g.Clone(), ref, SPIKE_START, rbd[0], rbd[1], true)
+		Compare(g.Clone(), ref, SPIKE_START, rbd[0], rbd[1], false, sf)
+		Compare(g.Clone(), ref, SPIKE_START, rbd[0], rbd[1], true, sf)
 
 		fmt.Println("RBM")
-		Compare(g.Clone(), ref, SPIKE_START, rbm[0], rbm[1], false)
-		Compare(g.Clone(), ref, SPIKE_START, rbm[0], rbm[1], true)
+		Compare(g.Clone(), ref, SPIKE_START, rbm[0], rbm[1], false, sf)
+		Compare(g.Clone(), ref, SPIKE_START, rbm[0], rbm[1], true, sf)
 	}
 
 	if ref == -1 {
@@ -234,7 +241,7 @@ func main() {
 		"", false)
 
 	fmt.Println("RBD (additional)")
-	Compare(g.Clone(), 0, 0, rbd[0], rbd[1], false)
+	Compare(g.Clone(), 0, 0, rbd[0], rbd[1], false, sf)
 	fmt.Println("RBM (additional)")
-	Compare(g.Clone(), 0, 0, rbm[0], rbm[1], false)
+	Compare(g.Clone(), 0, 0, rbm[0], rbm[1], false, sf)
 }
