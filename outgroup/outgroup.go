@@ -3,8 +3,8 @@ package outgroup
 import (
 	"fmt"
 	"genomics/genomes"
-	"genomics/utils"
 	"genomics/hotspots"
+	"genomics/utils"
 )
 
 // Return the number of differences. Assume a and b are the same length
@@ -92,7 +92,10 @@ func FindNumClosest(g *genomes.Genomes, which int,
 	ret := make([]Proximity, 0, num)
 	got := make(Set)
 
-	for {
+	// Set a reasonable limit
+	maxWindow := window * 5
+
+	for ; window < maxWindow; window++ {
 		need := num - len(ret) // how many more relatives do we need?
 
 		// Find the closest ones, excluding those we already have
@@ -104,7 +107,7 @@ func FindNumClosest(g *genomes.Genomes, which int,
 				ret = append(ret, p)
 				got[p.Which] = true
 			} else {
-				break	// they're sorted
+				break // they're sorted
 			}
 		}
 
@@ -122,8 +125,8 @@ func FindNumClosest(g *genomes.Genomes, which int,
 			ret = ret[:0]
 			got = make(Set)
 		}
-		window++
 	}
+	return []Proximity{{which, 0, maxWindow}}
 }
 
 func isSitePos(nts []byte, pos int) bool {
