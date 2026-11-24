@@ -1009,7 +1009,7 @@ func CountAndSave(id *InsertionData, fname, virusName string) {
 	id.Find(fname, 6, 1)
 
 	insertions := id.Insertions
-	utils.SortByKey(insertions, false, func(ins Insertion) int {
+	utils.SortByKey(insertions, true, func(ins Insertion) int {
 		return len(ins.Nts)
 	})
 

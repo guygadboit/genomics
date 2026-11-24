@@ -57,11 +57,11 @@ func PrintNtComparisons(c []NtComparison,
 
 	switch sortBy {
 	case SIMILARITY:
-		utils.SortByKey(c, false, func(c NtComparison) float64 {
+		utils.SortByKey(c, true, func(c NtComparison) float64 {
 			return c.similarity
 		})
 	case SN_RATIO:
-		utils.SortByKey(c, false, func(c NtComparison) float64 {
+		utils.SortByKey(c, true, func(c NtComparison) float64 {
 			return c.SNRatio()
 		})
 	}

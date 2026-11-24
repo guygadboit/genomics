@@ -60,7 +60,7 @@ func ShowSequences(db *database.Database) {
 
 			fmt.Printf("%s (%s) %d\n", r.ToString(), r.Host, len(ix))
 
-			utils.SortByKey(ix, false, func(mut database.AAMutation) int {
+			utils.SortByKey(ix, true, func(mut database.AAMutation) int {
 				return int(byte(mut.Gene[0]))*10000 + int(mut.Pos)
 			})
 			for _, mut := range ix {

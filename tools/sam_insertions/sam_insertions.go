@@ -118,7 +118,7 @@ func (insMap InsertionMap) Display(fp io.Writer) {
 	for _, ci := range insMap {
 		inss = append(inss, ci)
 	}
-	utils.SortByKey(inss, false, func(ci CountedInsertion) int {
+	utils.SortByKey(inss, true, func(ci CountedInsertion) int {
 		return len(ci.Insertion.Nts)
 	})
 	for i, ins := range inss {

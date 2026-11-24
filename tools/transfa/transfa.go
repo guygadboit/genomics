@@ -67,7 +67,7 @@ func AAs() []byte {
 	for k, _ := range genomes.ReverseCodonTable {
 		ret = append(ret, k)
 	}
-	utils.SortByKey(ret, true, func(b byte) byte { return b })
+	utils.SortByKey(ret, false, func(b byte) byte { return b })
 	return ret
 }
 

@@ -76,7 +76,7 @@ func CombineReads(a, b []Read) []Read {
 	for k, v := range m {
 		ret = append(ret, Read{k, v})
 	}
-	utils.SortByKey(ret, false, func(r Read) int { return r.Depth })
+	utils.SortByKey(ret, true, func(r Read) int { return r.Depth })
 	return ret
 }
 

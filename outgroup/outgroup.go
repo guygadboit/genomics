@@ -60,7 +60,7 @@ func FindClosest(g *genomes.Genomes, which int,
 		differences += CompareRegion(g.Nts[which], g.Nts[i], start, end)
 		ret = append(ret, Proximity{i, differences, window})
 	}
-	utils.SortByKey(ret, true, func(p Proximity) int {
+	utils.SortByKey(ret, false, func(p Proximity) int {
 		return p.Differences
 	})
 	return ret

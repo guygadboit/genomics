@@ -66,9 +66,6 @@ func LegacySort(len int, reverse bool, swap func(int, int),
 	sort.Sort(&s)
 }
 
-/*
-The above functions pre-date generics. This is probably the one you want
-*/
 func SortByKey[S ~[]E, E any, K cmp.Ordered](x S,
 	reverse bool, key func(a E) K) {
 	slices.SortFunc(x, func(a, b E) int {
@@ -80,11 +77,11 @@ func SortByKey[S ~[]E, E any, K cmp.Ordered](x S,
 		}
 
 		if kA < kB {
-			return 1
+			return -1
 		}
 
 		if kA > kB {
-			return -1
+			return 1
 		}
 
 		return 0

@@ -51,7 +51,7 @@ func main() {
 		results = append(results, result{k, v})
 	}
 
-	utils.SortByKey(results, true, func(r result) int {
+	utils.SortByKey(results, false, func(r result) int {
 		return r.count
 	})
 

@@ -623,7 +623,7 @@ func AntarcticLike(db *database.Database) {
 			return ar.CollectionDate.Compare(br.CollectionDate)
 		})
 	*/
-	utils.SortByKey(results, false, func(r result) int {
+	utils.SortByKey(results, true, func(r result) int {
 		return r.count
 	})
 
@@ -671,7 +671,7 @@ func MutCounts(db *database.Database) {
 	for k, v := range counts {
 		results = append(results, result{k, v})
 	}
-	utils.SortByKey(results, false, func(r result) int {
+	utils.SortByKey(results, true, func(r result) int {
 		return r.v
 	})
 	for _, r := range results {

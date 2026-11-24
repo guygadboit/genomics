@@ -120,7 +120,7 @@ func ProkBlast(insertions []Insertion,
 }
 
 func showResults(insertions *InsertionData, results BlastResults) {
-	utils.SortByKey(results, true, func(r BlastResult) float64 {
+	utils.SortByKey(results, false, func(r BlastResult) float64 {
 		return r.E
 	})
 	seen := make(map[int]bool)
@@ -148,7 +148,7 @@ func showResults(insertions *InsertionData, results BlastResults) {
 	for k, v := range organisms {
 		counts = append(counts, count{k, v})
 	}
-	utils.SortByKey(counts, false, func(c count) int {
+	utils.SortByKey(counts, true, func(c count) int {
 		return c.value
 	})
 	for _, c := range counts {

@@ -379,7 +379,7 @@ func codonFreq(t genomes.Translation) []CodonFreq {
 	}
 
 	// Sort them into a canonical order, alphabetical will do
-	utils.SortByKey(ret, false, func(cf CodonFreq) string {
+	utils.SortByKey(ret, true, func(cf CodonFreq) string {
 		return cf.nts
 	})
 

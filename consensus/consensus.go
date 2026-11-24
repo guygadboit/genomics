@@ -22,7 +22,7 @@ func FindMostSimilar(g *genomes.Genomes, which int, n int) []int {
 		results = append(results, r)
 	}
 
-	utils.SortByKey(results, false, func(r Result) float64 {
+	utils.SortByKey(results, true, func(r Result) float64 {
 		return r.similarity
 	})
 

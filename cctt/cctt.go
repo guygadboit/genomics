@@ -244,7 +244,7 @@ func (c *CountAll) TransitionRatios() {
 	for k, v := range transitions {
 		results = append(results, result{k, v})
 	}
-	utils.SortByKey(results, false, func(r result) int {
+	utils.SortByKey(results, true, func(r result) int {
 		return r.count.total
 	})
 	for _, r := range results {
@@ -285,7 +285,7 @@ func (c *CountAll) Display(minSamples int) {
 			result{allele, silent, alts, count, c.dates[allele]})
 	}
 
-	utils.SortByKey(results, false,
+	utils.SortByKey(results, true,
 		func(a result) float64 { return a.count.maxDepthRatio })
 
 	var ogRevs int
@@ -394,7 +394,7 @@ func (c *CountAll) DisplayEvolution() {
 	for k, v := range c.evolution {
 		results = append(results, Result{k, v.Get()})
 	}
-	utils.SortByKey(results, false, func(r Result) int {
+	utils.SortByKey(results, true, func(r Result) int {
 		return r.date
 	})
 
@@ -433,7 +433,7 @@ func (c *CountAll) GraphPossible(silent bool, minSamples int, fname string) {
 				datum{k.Pos, k.Silent, v.count, v.maxDepthRatio})
 		}
 	}
-	utils.SortByKey(data, true, func(d datum) int {
+	utils.SortByKey(data, false, func(d datum) int {
 		return d.pos
 	})
 

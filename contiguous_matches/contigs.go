@@ -30,7 +30,7 @@ func DisplayMatches(matches map[int]int) {
 	for k, v := range matches {
 		results = append(results, result{k, v})
 	}
-	utils.SortByKey(results, false, func(r result) int {
+	utils.SortByKey(results, true, func(r result) int {
 		return r.length
 	})
 	for _, r := range results {

@@ -268,7 +268,7 @@ func (wm WeightMap) Summarize(g *genomes.Genomes, pos int) {
 	for k, v := range wm.entries {
 		data = append(data, record{k, v})
 	}
-	utils.SortByKey(data, false, func(datum record) float64 {
+	utils.SortByKey(data, true, func(datum record) float64 {
 		return datum.weight
 	})
 	for i := 0; i < min(20, len(data)); i++ {
@@ -704,7 +704,7 @@ func main() {
 		Montecarlo(g, loci, its, true)
 	}
 
-	utils.SortByKey(loci, true, func(l Locus) float64 {
+	utils.SortByKey(loci, false, func(l Locus) float64 {
 		return l.P
 	})
 
