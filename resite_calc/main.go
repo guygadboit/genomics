@@ -453,6 +453,7 @@ func Montecarlo(g *genomes.Genomes,
 ==========
 Average number of sites: %f
 Fraction passing DEFUSE criteria: %f
+
 `, meanSites, passRate)
 	}
 
@@ -708,6 +709,7 @@ func main() {
 		return l.P
 	})
 
+	fmt.Printf("Pos Ref-has Count SameCount AltCount P\n")
 	for _, locus := range loci {
 		fmt.Println(locus)
 	}
