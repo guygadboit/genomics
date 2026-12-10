@@ -32,12 +32,22 @@ This process generates one line of the output file (by default called `results.t
 
 The output is then best summarized by running `python3 analyse.py -e 6 results.txt`. This will tell you the proportion of mutants from each starting point that satisfy the "DEFUSE criteria" of 6 segments (i.e. 5 sites) with a maximum length each of 8000 nucleotides.
 
-    RaTG13: 21/10000 0.21%
-    BANAL-20-52: 12/10000 0.12%
+    RaTG13: 81/32000 0.2531%
+    BANAL-20-52: 71/32000 0.2219%
 
     Average numbers of sites and averages added and removed
     RaTG13: 948 muts 9.73 sites 3.68 added 0.95 removed
-    BANAL-20-52: 763 muts 7.42 sites 2.86 added 0.44 removed
+    BANAL-20-52: 763 muts 7.41 sites 2.85 added 0.44 removed
+
+The program can also be used with the `-show` option just to show the restriction maps in an alignment of genomes.
+
+    Wuhan-Hu-1: 6 segments; max len is 7578; unique sticky ends; positions: 2193 (BsmBI), 9751 (BsmBI), 17329 (BsmBI), 17972 (BsaI), 24102 (BsaI), OK Exact
+    Ra22QT137: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
+Ra22QT106: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
+Ra22QT135: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
+    ...
+
+This can be used to assess what a typical number of sites and their spacing is natural genomes.
 
 ## Limitations
 
@@ -45,7 +55,7 @@ This method estimates the restriction map by mutating from a single related geno
 
 ## Conclusion
 
-This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 10%. 
+This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 0.24%.
 
 [^1]: [https://github.com/guygadboit/genomics/tree/master/resite_sim](https://github.com/guygadboit/genomics/tree/master/resite_sim)
 [^2]: [https://github.com/guygadboit/genomics/tree/master/resite_calc](https://github.com/guygadboit/genomics/tree/master/resite_calc)
