@@ -42,9 +42,8 @@ func findNucDistro(g []*genomes.Genomes) *mutations.NucDistro {
 }
 
 /*
-Return an array of ints for how many muts to apply, which either numMuts
-for everything, or the number of silent muts there are between each genome
-and WH1.
+Return an array of ints for how many muts to apply, which is either numMuts for
+everything, or the number of silent muts there are between each genome and WH1.
 */
 func findMutsPerGenome(fnames []string, numMuts int) []int {
 	mutsPerGenome := make([]int, len(fnames))
@@ -178,10 +177,10 @@ func main() {
 	}
 
 	fnames := []string{
-		"recCA",
 		"RaTG13",
 		"BANAL-20-52",
 		/*
+		"recCA",
 		"RpYN06",
 		"ChimericAncestor",
 		"BANAL-20-236",
