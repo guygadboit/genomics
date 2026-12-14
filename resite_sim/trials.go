@@ -177,14 +177,15 @@ func main() {
 	}
 
 	fnames := []string{
-		"RaTG13",
+		"RpYN06",
+		"BtSY2",
+		"BANAL-20-236",
 		"BANAL-20-52",
+		"BANAL-20-103",
+		"RaTG13",
 		/*
 		"recCA",
-		"RpYN06",
 		"ChimericAncestor",
-		"BANAL-20-236",
-		"BANAL-20-103",
 		"BANAL-20-116",
 		"BANAL-20-247",
 		"Rp22DB167",
@@ -196,7 +197,6 @@ func main() {
 		"RacCS224",
 		"RacCS253",
 		"Rp22DB159",
-		"BtSY2",
 		*/
 	}
 

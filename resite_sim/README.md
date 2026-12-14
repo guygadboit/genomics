@@ -10,12 +10,12 @@ Its purpose is to estimate the probability of a virus having the "restriction ma
 
 ## Method and Results
 
-The program first counts the nucleotide distribution across all the related genomes it's considering (by default RaTG13 and BANAL-20-52 as these are the two closest known relatives of SARS-CoV-2):
+The program first counts the nucleotide distribution across all the related genomes it's considering:
 
-    T: 19150 32.08%
-    A: 17860 29.92%
-    G: 11684 19.57%
-    C: 10999 18.43%
+    T: 57202 31.99%
+    A: 53358 29.84%
+    G: 35111 19.64%
+    C: 33133 18.53%
 
 Then, for each related genome, it uses an alignment to count the number of silent mutations that exist between that genome and that of SARS-CoV-2. Call that number $N$.
 
@@ -32,19 +32,27 @@ This process generates one line of the output file (by default called `results.t
 
 The output is then best summarized by running `python3 analyse.py -e 6 results.txt`. This will tell you the proportion of mutants from each starting point that satisfy the "DEFUSE criteria" of 6 segments (i.e. 5 sites) with a maximum length each of 8000 nucleotides.
 
-    RaTG13: 81/32000 0.2531%
-    BANAL-20-52: 71/32000 0.2219%
+    RpYN06: 3/32000 0.009375%
+    BtSY2: 88/32000 0.275%
+    BANAL-20-236: 76/32000 0.2375%
+    BANAL-20-52: 70/32000 0.2188%
+    BANAL-20-103: 469/32000 1.466%
+    RaTG13: 75/32000 0.2344%
 
     Average numbers of sites and averages added and removed
+    RpYN06: 583 muts 10.49 sites 2.27 added 0.78 removed
+    BtSY2: 1896 muts 11.86 sites 5.68 added 1.82 removed
+    BANAL-20-236: 585 muts 8.53 sites 2.11 added 0.58 removed
+    BANAL-20-52: 763 muts 7.41 sites 2.86 added 0.45 removed
+    BANAL-20-103: 549 muts 7.63 sites 2.07 added 0.44 removed
     RaTG13: 948 muts 9.73 sites 3.68 added 0.95 removed
-    BANAL-20-52: 763 muts 7.41 sites 2.85 added 0.44 removed
 
 The program can also be used with the `-show` option just to show the restriction maps in an alignment of genomes.
 
     Wuhan-Hu-1: 6 segments; max len is 7578; unique sticky ends; positions: 2193 (BsmBI), 9751 (BsmBI), 17329 (BsmBI), 17972 (BsaI), 24102 (BsaI), OK Exact
     Ra22QT137: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
-Ra22QT106: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
-Ra22QT135: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
+    Ra22QT106: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
+    Ra22QT135: 9 segments; max len is 6545; unique sticky ends; positions: 6546 (BsaI), 9708 (BsmBI), 10401 (BsaI), 11605 (BsaI), 15601 (BsmBI), 17286 (BsmBI), 23147 (BsmBI), 24382 (BsmBI),
     ...
 
 This can be used to assess what a typical number of sites and their spacing is natural genomes.
@@ -55,7 +63,7 @@ This method estimates the restriction map by mutating from a single related geno
 
 ## Conclusion
 
-This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 0.24%.
+This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 0.23% (based on the average of the results for the two closest relatives, RaTG13 and BANAL-20-52).
 
 [^1]: [https://github.com/guygadboit/genomics/tree/master/resite_sim](https://github.com/guygadboit/genomics/tree/master/resite_sim)
 [^2]: [https://github.com/guygadboit/genomics/tree/master/resite_calc](https://github.com/guygadboit/genomics/tree/master/resite_calc)
