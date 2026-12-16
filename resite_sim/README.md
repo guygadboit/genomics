@@ -63,7 +63,8 @@ This method estimates the restriction map by mutating from a single related geno
 
 ## Conclusion
 
-This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 0.23% (based on the average of the results for the two closest relatives, RaTG13 and BANAL-20-52).
+This program predicts that the restriction map of SARS-CoV-2 would be expected to match the DEFUSE criteria (5 sites and a maximum segment length of 8000) naturally with a probability of about 0.23% (based on the average of the results for the two closest relatives, RaTG13 and BANAL-20-52). If we weaken the criteria to "a maximum of 8 segments" (the one used in the Bruttel et al. preprint[^3]) that increases to 4.7%.
 
 [^1]: [https://github.com/guygadboit/genomics/tree/master/resite_sim](https://github.com/guygadboit/genomics/tree/master/resite_sim)
 [^2]: [https://github.com/guygadboit/genomics/tree/master/resite_calc](https://github.com/guygadboit/genomics/tree/master/resite_calc)
+[^3]: [https://doi.org/10.1101/2022.10.18.512756](https://doi.org/10.1101/2022.10.18.512756)

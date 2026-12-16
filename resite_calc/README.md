@@ -58,7 +58,7 @@ The program can be run with, for example, `-beta 1,79` to specify Beta-function 
 
 ### Montecarlo
 
-If run with `-mc` the program generates an estimate of the probability of having 5 sites (i.e. 6 segments) with each segment shorter than 8k nucleotides (these are referred to in the output as "the DEFUSE criteria").
+If run with `-mc` the program generates an estimate of the probability of having 5 sites (i.e. 6 segments) with each segment shorter than 8k nucleotides (these are referred to in the output as "the DEFUSE criteria"), and the probability of having between 5 and 8 segments (the looser criterion used in the Bruttel et al. preprint[^5]).
 
 It does this by picking a random number in the open interval [0.0, 1.0) for each locus. If the random number is <= $\bar{p}$ for that locus then the site is included. The resulting genome is tested for the number of sites and their maximum length. This is repeated 100000 times (configurable with the `-its` parameter) to build up an estimate of how likely it is that the conditions are satisfied.
 
@@ -72,6 +72,7 @@ The program first outputs the results of the Montecarlo estimation:
     ==========
     Average number of sites: 6.291890
     Fraction passing DEFUSE criteria: 0.202250
+    Fraction passing 5-8 segments: 0.791280
 
 This tells us that the probability that the genome would pass the DEFUSE criteria naturally is estimated to be 0.20.
 
@@ -168,3 +169,4 @@ It's notable that this analysis, which takes into account recombination, gives a
 [^2]: [https://doi.org/10.1111/mec.17486](https://doi.org/10.1111/mec.17486)
 [^3]: [https://pubmed.ncbi.nlm.nih.gov/37429936/](https://pubmed.ncbi.nlm.nih.gov/37429936/)
 [^4]: [https://arxiv.org/abs/2510.23833](https://arxiv.org/abs/2510.23833)
+[^5]: [https://doi.org/10.1101/2022.10.18.512756](https://doi.org/10.1101/2022.10.18.512756)

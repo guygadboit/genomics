@@ -415,7 +415,7 @@ func Montecarlo(g *genomes.Genomes,
 	r := rand.New(rand.NewSource(78))
 
 	var totalSites int
-	var good int
+	var ok, good int // 5-8 segments (4-7 sites) and DEFUSE
 	for i := 0; i < iterations; i++ {
 		var (
 			maxGap   int
@@ -439,8 +439,13 @@ func Montecarlo(g *genomes.Genomes,
 		}
 		lastGap := g.Length() - lastPos
 		maxGap = max(maxGap, lastGap)
-		if numSites == 5 && maxGap < 8000 {
-			good++
+		if maxGap < 8000 {
+			if numSites == 5 {
+				good++
+			}
+			if numSites >= 4 && numSites <= 7 {
+				ok++
+			}
 		}
 		totalSites += numSites
 	}
@@ -453,8 +458,9 @@ func Montecarlo(g *genomes.Genomes,
 ==========
 Average number of sites: %f
 Fraction passing DEFUSE criteria: %f
+Fraction passing 5-8 segments: %f
 
-`, meanSites, passRate)
+`, meanSites, passRate, float64(ok)/float64(iterations))
 	}
 
 	return passRate
