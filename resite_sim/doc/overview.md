@@ -73,7 +73,7 @@ This can be used to assess what a typical number of sites is natural genomes. Us
 
 ![Number of sites in natural sarbecoviruses](./num_sites.svg)
 
-The average is 11.55 sites, and SARS-CoV-2 is the only genome in this collection with exactly 5.
+The average is 12.55 segments, and, including SARS-CoV-2, only two genomes in this collection have exactly 6.
 
 ## Gain of sites under mutational drift
 

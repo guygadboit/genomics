@@ -7,7 +7,7 @@ import (
 
 type Search struct {
 	genomes *genomes.Genomes // Where we're looking
-	reSites []ReSite // What we're looking for
+	reSites []ReSite         // What we're looking for
 
 	i     int         // Where we got to looking for sites
 	cache SearchCache // Cached results if we did this before

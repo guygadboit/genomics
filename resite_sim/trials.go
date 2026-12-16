@@ -95,51 +95,60 @@ func CalcOR(g *genomes.Genomes) float64 {
 	return ct.CalcOR()
 }
 
+func ShowMap(g *genomes.Genomes, name string) int {
+	typeNames := []string{"BsaI", "BsmBI"}
+
+	fmt.Printf("%s: ", name)
+	count, maxLength, unique, _,
+		positions, types := FindRestrictionMap(g)
+	var sticky string
+	if unique {
+		sticky = "unique sticky ends"
+	} else {
+		sticky = "non-unique sticky ends"
+	}
+	fmt.Printf("%d segments; max len is %d; %s; positions: ",
+		count, maxLength, sticky)
+	for i, pos := range positions {
+		fmt.Printf("%d (%s), ", pos+1, typeNames[types[i]-1])
+	}
+	if unique && count == 6 && maxLength < 8000 {
+		fmt.Printf("OK Exact")
+	} else if unique && count >= 5 && count <= 8 && maxLength < 8000 {
+		fmt.Printf("OK")
+	}
+	fmt.Printf("\n")
+	return count
+}
+
 func ShowMaps(fnames []string) {
 	var totalSites, totalGenomes int
 
-	typeNames := []string{"BsaI", "BsmBI"}
 	for _, arg := range flag.Args() {
 		gs := genomes.LoadUnaligned(arg, "", false)
 		for i := 0; i < len(gs); i++ {
 			g := gs[i]
-			fmt.Printf("%s: ", g.Names[0])
-			count, maxLength, unique, _,
-				positions, types := FindRestrictionMap(g)
-			var sticky string
-			if unique {
-				sticky = "unique sticky ends"
-			} else {
-				sticky = "non-unique sticky ends"
-			}
-			fmt.Printf("%d segments; max len is %d; %s; positions: ",
-				count, maxLength, sticky)
-			for i, pos := range positions {
-				fmt.Printf("%d (%s), ", pos+1, typeNames[types[i]-1])
-			}
-			if unique && count == 6 && maxLength < 8000 {
-				fmt.Printf("OK Exact")
-			} else if unique && count >= 5 && count <= 8 && maxLength < 8000 {
-				fmt.Printf("OK")
-			}
-			fmt.Printf("\n")
+			count := ShowMap(g, g.Names[0])
 
-			totalSites += count-1
+			totalSites += count - 1
 			totalGenomes++
 		}
 	}
-	meanSites := float64(totalSites)/float64(totalGenomes)
+	meanSites := float64(totalSites) / float64(totalGenomes)
 	fmt.Printf("Mean number of sites: %.02f\n", meanSites)
 }
 
 func main() {
-	var nTrials, nMuts, nThreads, nEdits int
-	var test, countSites bool
-	var trialType string
-	var testRecombo bool
-	var orgMaps bool
-	var resultsName string
-	var showMaps bool
+	var (
+		nTrials, nMuts, nThreads, nEdits int
+		test, countSites                 bool
+		trialType                        string
+		testRecombo                      bool
+		orgMaps                          bool
+		resultsName                      string
+		showMaps                         bool
+		gisaid                           bool
+	)
 
 	flag.IntVar(&nTrials, "n", 10000, "Number of trials")
 	flag.IntVar(&nMuts, "m", 0, "Number of mutations (0 means auto)")
@@ -154,10 +163,16 @@ func main() {
 		"any simulated mutation")
 	flag.StringVar(&resultsName, "o", "results.txt", "Output filename")
 	flag.BoolVar(&showMaps, "show", false, "Just show maps of genomes")
+	flag.BoolVar(&gisaid, "gisaid", false, "Count segments in GISAID data")
 	flag.Parse()
 
 	if test {
 		Test()
+		return
+	}
+
+	if gisaid {
+		CheckGISAID()
 		return
 	}
 
@@ -184,19 +199,19 @@ func main() {
 		"BANAL-20-103",
 		"RaTG13",
 		/*
-		"recCA",
-		"ChimericAncestor",
-		"BANAL-20-116",
-		"BANAL-20-247",
-		"Rp22DB167",
-		"Ra22QT77",
-		"Ra22QT106",
-		"Ra22QT137",
-		"Ra22QT135",
-		"RacCS264",
-		"RacCS224",
-		"RacCS253",
-		"Rp22DB159",
+			"recCA",
+			"ChimericAncestor",
+			"BANAL-20-116",
+			"BANAL-20-247",
+			"Rp22DB167",
+			"Ra22QT77",
+			"Ra22QT106",
+			"Ra22QT137",
+			"Ra22QT135",
+			"RacCS264",
+			"RacCS224",
+			"RacCS253",
+			"Rp22DB159",
 		*/
 	}
 

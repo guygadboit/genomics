@@ -45,7 +45,7 @@ func TamperTrials(genome *genomes.Genomes, nd *mutations.NucDistro,
 
 	for i := 0; i < numTrials; i++ {
 		mutant := genome.Clone()
-        mutations.MutateSilent(mutant, nd, numMuts, 1)
+		mutations.MutateSilent(mutant, nd, numMuts, 1)
 
 		tampered := rand.Intn(2) == 1
 		if tampered {

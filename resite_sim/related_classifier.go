@@ -255,8 +255,8 @@ func (c *Classifier) ExploreNeighbours() {
 }
 
 type Site struct {
-	Pos   int     // where it is
-	Count int     // how many relatives it's in
+	Pos   int // where it is
+	Count int // how many relatives it's in
 }
 
 func CountCombinations(sites []Site) {

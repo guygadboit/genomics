@@ -654,7 +654,7 @@ func (d *Database) Reconstruct(id Id,
 		}
 
 		n := len(ins.Sequence)
-		fmt.Printf("Insertion at %d length %d\n", pos, n)
+		// fmt.Printf("Insertion at %d length %d\n", pos, n)
 
 		ret.Nts[0] = utils.Insert(ret.Nts[0], pos, n)
 		ret.Nts[1] = utils.Insert(ret.Nts[1], pos, n)
@@ -666,7 +666,7 @@ func (d *Database) Reconstruct(id Id,
 	}
 
 	for _, del := range record.Deletions {
-		fmt.Printf("Deletion at %d-%d\n", del.Start-1, del.End)
+		// fmt.Printf("Deletion at %d-%d\n", del.Start-1, del.End)
 		for i := del.Start - 1; i < del.End; i++ {
 			ret.Nts[1][i] = '-'
 		}
