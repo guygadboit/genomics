@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"genomics/database"
 	"genomics/genomes"
+	"math/rand"
+	"time"
 )
 
-func CheckGISAID() {
+func CheckGISAID(numSamples int) {
 	ref := genomes.LoadGenomes("../fasta/WH1.fasta",
 		"../fasta/WH1.orfs", false)
 	db := database.NewDatabase()
@@ -15,15 +17,32 @@ func CheckGISAID() {
 		number int
 		total  float64
 	)
-	db.Filter(nil, func(r *database.Record) bool {
-		g, err := db.Reconstruct(r.Id, ref, "GISAID", false)
-		if err != nil {
-			return true
+
+	ran := rand.New(rand.NewSource(42))
+
+	for i := 0; i < numSamples; i++ {
+		id := db.RandomId(ran)
+		r := db.Get(id)
+
+		if r.DeletionsCount() > 5 {
+			continue
 		}
-		count, _, _, _, _, _ := FindRestrictionMap(g)
+
+		g, err := db.Reconstruct(id, ref, "GISAID", false)
+		if err != nil {
+			continue
+		}
+
+		if g.CountNs(0) > 5 {
+			continue
+		}
+
+		name := fmt.Sprintf("%s %s",
+			r.GisaidAccession, r.CollectionDate.Format(time.DateOnly))
+		count := ShowMap(g, name)
 		total += float64(count)
 		number++
-		return true
-	})
+	}
+
 	fmt.Printf("Average segments: %f\n", total/float64(number))
 }

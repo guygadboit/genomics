@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"math/rand"
 )
 
 const (
@@ -238,6 +239,14 @@ func (r *Record) DeletionsSummary() string {
 	return strings.Join(s, ",")
 }
 
+func (r *Record) DeletionsCount() int {
+	ret := 0
+	for _, d := range r.Deletions {
+		ret += int(d.End - d.Start) + 1
+	}
+	return ret
+}
+
 func Atoi(s string) int {
 	if s == "" {
 		return 0
@@ -340,6 +349,10 @@ func (d *Database) Add(r *Record) {
 
 func (d *Database) Get(id Id) *Record {
 	return &d.Records[id]
+}
+
+func (d *Database) RandomId(r *rand.Rand) Id {
+	return Id(r.Intn(len(d.Records)))
 }
 
 func (d *Database) BuildMutationIndices() {

@@ -172,7 +172,7 @@ func main() {
 	}
 
 	if gisaid {
-		CheckGISAID()
+		CheckGISAID(32000)
 		return
 	}
 
