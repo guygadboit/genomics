@@ -95,7 +95,8 @@ func CalcOR(g *genomes.Genomes) float64 {
 	return ct.CalcOR()
 }
 
-func ShowMap(g *genomes.Genomes, name string) int {
+func ShowMap(g *genomes.Genomes, name string) (int, bool) {
+	var exact bool
 	typeNames := []string{"BsaI", "BsmBI"}
 
 	fmt.Printf("%s: ", name)
@@ -114,11 +115,12 @@ func ShowMap(g *genomes.Genomes, name string) int {
 	}
 	if unique && count == 6 && maxLength < 8000 {
 		fmt.Printf("OK Exact")
+		exact = true
 	} else if unique && count >= 5 && count <= 8 && maxLength < 8000 {
 		fmt.Printf("OK")
 	}
 	fmt.Printf("\n")
-	return count
+	return count, exact
 }
 
 func ShowMaps(fnames []string) {
@@ -128,7 +130,7 @@ func ShowMaps(fnames []string) {
 		gs := genomes.LoadUnaligned(arg, "", false)
 		for i := 0; i < len(gs); i++ {
 			g := gs[i]
-			count := ShowMap(g, g.Names[0])
+			count, _ := ShowMap(g, g.Names[0])
 
 			totalSites += count - 1
 			totalGenomes++

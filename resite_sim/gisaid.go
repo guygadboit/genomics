@@ -14,8 +14,9 @@ func CheckGISAID(numSamples int) {
 	db := database.NewDatabase()
 	fmt.Println("Database loaded")
 	var (
-		number int
-		total  float64
+		number   int
+		total    float64
+		numExact int
 	)
 
 	ran := rand.New(rand.NewSource(42))
@@ -39,10 +40,17 @@ func CheckGISAID(numSamples int) {
 
 		name := fmt.Sprintf("%s %s",
 			r.GisaidAccession, r.CollectionDate.Format(time.DateOnly))
-		count := ShowMap(g, name)
+		count, exact := ShowMap(g, name)
 		total += float64(count)
 		number++
+		if exact {
+			numExact++
+		}
 	}
 
-	fmt.Printf("Average segments: %f\n", total/float64(number))
+	fmt.Printf(`
+Average segments: %f
+Number matching DEFUSE: %d/%d (%f)
+`, total/float64(number), numExact, numSamples,
+		float64(numExact)/float64(numSamples))
 }
