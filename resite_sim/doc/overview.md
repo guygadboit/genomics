@@ -117,6 +117,8 @@ And also the BsmBI site (also GAGACG) at 17329, with a silent G-&gt;T mutation:
 
 In the Wuhan-Hu-1 genome, there are 85535 possible silent mutations outside BsaI/BsmBI sites and 192 in them. Therefore one silent mutation out of 35 in a site between Wuhan-Hu-1 and PJ.2.1 is unexpected, with an odds ratio of 13.1, however not statistically significant (p=0.076, Fisher's Exact Test). I do not see a better explanation for this than blind luck.
 
+Considering other dominant variants at the time of writing, XFG (36 silent, 98 non-silent mutations, EPI_ISL_20223481) has the same restriction map as Wuhan-Hu-1, as does JN.1 (17 silent, 81 non-silent mutations, EPI_ISL_20228856). Neither has lost or gained any BsaI/BsmBI sites.
+
 ## Estimating with Recombination
 
 This was done with the `resite_calc` program[^4]. This predicts the locations of naturally-occurring BsaI/BsmBI sites in a genome by comparing it to a collection of its known relatives, under the assumption of a history of recombination and random point mutation.
