@@ -91,7 +91,7 @@ Looking at 32000 randomly selected GISAID sequences from 2020 with fewer than 5 
 
 ![Number passing DEFUSE criteria with number of mutations from Wuhan-Hu-1](./gisaid.svg)
 
-The average number of sites in this sample is 4.793884, and the number passing the DEFUSE criteria is 11798/32000 (36.9%).
+The average number of sites in this sample is 4.79, and the number passing the DEFUSE criteria is 11798/32000 (36.9%).
 
 Although we would expect the number of sites eventually to increase under mutational drift (regression to the mean) there are still too few mutations in the human population for this to have been observed. In fact, PJ.2.1 only has 3 sites or 4 segments, and a maximum segment length of 15770.
 
@@ -114,6 +114,8 @@ And also the BsmBI site (also GAGACG) at 17329, with a silent G-&gt;T mutation:
     PJ.2.1          NNNSSSTTTLLLEEEQQQYYYVVVFFFCCCTTTVVVNNNAAALLLPPPEEETTTTTTAAA
 
 (This is using EPI_ISL_20604995 as the sample of PJ.2.1)
+
+In the Wuhan-Hu-1 genome, there are 85535 possible silent mutations outside BsaI/BsmBI sites and 192 in them. Therefore one silent mutation out of 35 in a site between Wuhan-Hu-1 and PJ.2.1 is unexpected, with an odds ratio of 13.1, however not statistically significant (p=0.076, Fisher's Exact Test). I do not see a better explanation for this than blind luck.
 
 ## Estimating with Recombination
 
@@ -139,7 +141,7 @@ If it *doesn't* have a site, then its contribution is based on the probability t
 
 The contribution from each relative is weighted inverse-exponentially by how closely related it is. The motivation for this is that if one virus is closer than another by say 10 silent mutations, then for the more distant relative to have contributed that section by recombination instead of the more closely-related one would require 10 *chance reversions*.
 
-The program calculates an estimate of $\bar{p}$ for each locus, which is an estimate of the probability of having a BsaI/BsmBI site there naturally, as follows:
+The program calculates $\bar{p}$ for each locus, which is an estimate of the probability of having a BsaI/BsmBI site there naturally, as follows:
 
 ```math
 \bar{p} = \frac{\sum_i w_i\, p_i}{\sum_i w_i},
