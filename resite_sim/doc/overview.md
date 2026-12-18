@@ -79,10 +79,41 @@ The average is 12.55 segments, and, including SARS-CoV-2, only two genomes in th
 
 Since 5 sites is a low number, we would expect random silent mutations to result in "regression to the mean". We can test this using the the `-m` option and starting with SARS-CoV-2 itself.
 
-![Number passing DEFUSE criteria with number of mutations from Wuhan-Hu-1](./muts_from_wh1.svg)
+![Number passing DEFUSE criteria with number of silent mutations from Wuhan-Hu-1](./muts_from_wh1.svg)
 
 This shows the number of test genomes (out of 10000 in each case) that pass the DEFUSE criteria after 900, 1000, 1100, etc. random silent mutations are added.
 
+## Effect of mutations in the human population
+
+We have modelled the effect of accumulating silent mutations. What has actually happened in the human population? Most mutations there are non-silent (there are 35 silent and 130 non-silent mutations between Wuhan-Hu-1, and samples of PJ.2.1 from GISAID at the end of 2026).
+
+Looking at 32000 randomly selected GISAID sequences from 2020 with fewer than 5 'N's or 5 deletions, this is the distribution of those still passing the DEFUSE criteria with number of mutations:
+
+![Number passing DEFUSE criteria with number of mutations from Wuhan-Hu-1](./gisaid.svg)
+
+The average number of sites in this sample is 4.793884, and the number passing the DEFUSE criteria is 11798/32000 (36.9%).
+
+Although we would expect the number of sites eventually to increase under mutational drift (regression to the mean) there are still too few mutations in the human population for this to have been observed. In fact, PJ.2.1 only has 3 sites or 4 segments, and a maximum segment length of 15770.
+
+It lost the BsmBI site (GAGACG) at 9751 due to a non-silent mutation (ORF1a:R3164H):
+
+                                                  vvvvvv
+    Wuhan-Hu-1      TTTCTATTGGTTCTTTAGTAATTACCTAAAGAGACGTGTAGTCTTTAATGGTGTTTCCTT	9780
+    PJ.2.1          TTTCTATTGGTTCTTTAGTAATTACCTAAAGAGACATGTAGTCTTTAATGGTGTTTCCTT	9780
+                    *********************************** ************************
+    Wuhan-Hu-1      HFFFYYYWWWFFFFFFSSSNNNYYYLLLKKKRRRRRRVVVVVVFFFNNNGGGVVVSSSFF
+    PJ.2.1          HFFFYYYWWWFFFFFFSSSNNNYYYLLLKKKRRRHHHVVVVVVFFFNNNGGGVVVSSSFF
+
+And also the BsmBI site (also GAGACG) at 17329, with a silent G-&gt;T mutation:
+
+                                                                    vvvvvv
+    Wuhan-Hu-1      AATTCAACATTAGAACAGTATGTCTTTTGTACTGTAAATGCATTGCCTGAGACGACAGCA	17340
+    PJ.2.1          AATTCAACATTAGAACAGTATGTCTTTTGTACTGTAAATGCATTGCCTGAGACTACAGCA	17340
+                    ***************************************************** ******
+    Wuhan-Hu-1      NNNSSSTTTLLLEEEQQQYYYVVVFFFCCCTTTVVVNNNAAALLLPPPEEETTTTTTAAA
+    PJ.2.1          NNNSSSTTTLLLEEEQQQYYYVVVFFFCCCTTTVVVNNNAAALLLPPPEEETTTTTTAAA
+
+(This is using EPI_ISL_20604995 as the sample of PJ.2.1)
 
 ## Estimating with Recombination
 
